@@ -2,7 +2,9 @@
 import Navbar from "../components/Navbar";
 import { useState } from "react";
 import axios from "axios";
-
+const API =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:5000";
 export default function CreateTrip() {
   const [form, setForm] = useState({
     destination: "",
@@ -18,7 +20,7 @@ export default function CreateTrip() {
       const token = localStorage.getItem("token");
 
       const res = await axios.post(
-        "http://localhost:5000/api/trips",
+        `${API}/api/trips`,
         {
           destination: form.destination,
           days: Number(form.days),

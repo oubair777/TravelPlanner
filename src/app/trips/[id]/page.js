@@ -4,6 +4,9 @@ import { use } from "react";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Navbar from "../../components/Navbar";
+const API =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:5000";
 export default function TripDetails({ params }) {
 
   const { id } = use(params);
@@ -17,7 +20,7 @@ export default function TripDetails({ params }) {
       const token = localStorage.getItem("token");
 
       const res = await axios.get(
-        `http://localhost:5000/api/trips/${id}`,
+        `${API}/api/trips/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`

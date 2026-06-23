@@ -3,7 +3,9 @@
 import { useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-
+const API =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:5000";
 export default function RegisterPage() {
   const router = useRouter();
 
@@ -25,7 +27,7 @@ export default function RegisterPage() {
 
     try {
       await axios.post(
-        "http://localhost:5000/api/auth/register",
+       `${API}/api/auth/register`,
         form
       );
 

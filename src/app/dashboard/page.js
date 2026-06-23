@@ -3,7 +3,9 @@ import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Link from "next/link";
-
+const API =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:5000";
 export default function Dashboard() {
 
   const [trips, setTrips] = useState([]);
@@ -19,7 +21,7 @@ export default function Dashboard() {
       const token = localStorage.getItem("token");
 
       const res = await axios.get(
-        "http://localhost:5000/api/trips",
+`${API}/api/trips`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -42,7 +44,7 @@ export default function Dashboard() {
       const token = localStorage.getItem("token");
 
       await axios.delete(
-        `http://localhost:5000/api/trips/${id}`,
+        `${API}/api/trips/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`

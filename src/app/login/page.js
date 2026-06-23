@@ -3,7 +3,9 @@
 import { useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-
+const API =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:5000";
 export default function LoginPage() {
 
   const router = useRouter();
@@ -25,10 +27,10 @@ export default function LoginPage() {
 
     try {
 
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        form
-      );
+   const res = await axios.post(
+  `${API}/api/auth/login`,
+  form
+);
 
       localStorage.setItem(
         "token",
